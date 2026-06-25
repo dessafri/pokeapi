@@ -25,18 +25,18 @@ class ApiController extends Controller
                     'offset' => $offset,
                     'total'  => $result['count'],
                 ]);
-            } else {
-                return response()->json([
+            }
+
+            return response()->json([
                     'status'  => 'error',
                     'code'    => $response->status(),
-                    'message' => 'Failed to fetch Pokémon data',
+                    'message' => 'Gagal mengambil data dari API Pokémon',
                 ]);
-            }
         } catch (\Exception $e) {
             return response()->json([
                 'status'  => 'error',
                 'code'    => 500,
-                'message' => 'An error occurred while fetching Pokémon data',
+                'message' => 'Terjadi kesalahan saat mengambil data Pokémon',
             ]);
         }
     }
